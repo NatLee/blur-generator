@@ -7,4 +7,5 @@ recursive-include tests *.py
 recursive-include scripts *.py
 recursive-include docs/images *.png
 recursive-include docs/images *.jpg
-recursive-include docs/images *.svg *.md
+recursive-include docs/images *.svg
+recursive-include docs *.md

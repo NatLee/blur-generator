@@ -1,4 +1,4 @@
-"""scripts/make_readme_images.py makes the README pictures by running the commands the README prints.
+"""scripts/make_readme_images.py makes the README pictures by running the commands docs/usage.md prints.
 The commands are written in both places, so check that they still match."""
 import pathlib
 import runpy
@@ -10,11 +10,11 @@ SCRIPT = runpy.run_path(str(ROOT / 'scripts' / 'make_readme_images.py'), run_nam
 
 class TestReadmeImageCommands(unittest.TestCase):
 
-    def test_every_picture_comes_from_a_command_printed_in_the_readme(self):
-        readme = ' '.join((ROOT / 'README.md').read_text(encoding='utf-8').split())
+    def test_every_picture_comes_from_a_command_printed_in_the_docs(self):
+        usage = ' '.join((ROOT / 'docs' / 'usage.md').read_text(encoding='utf-8').split())
         for picture, command in {**SCRIPT['GALLERY'], **SCRIPT['DEPTH']}.items():
             with self.subTest(picture=picture):
-                self.assertIn(' '.join(command.split()), readme)
+                self.assertIn(' '.join(command.split()), usage)
 
 
 if __name__ == '__main__':

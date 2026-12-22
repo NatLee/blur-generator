@@ -1,6 +1,6 @@
-"""Check the formulas in the README ("The maths") against what the package really does.
+"""Check the formulas in docs/maths.md against what the package really does.
 
-Each formula is written out again here with NumPy, straight from the README, and compared with the
+Each formula is written out again here with NumPy, straight from that page, and compared with the
 package's output. Motion and Gaussian blur are linear filters, so blurring an image that is 1 in one
 pixel and 0 elsewhere (an impulse) gives back their kernel, which is compared with the formula.
 """
@@ -29,7 +29,7 @@ def kernel_from_impulse(blur, size):
 # --- Motion blur ---------------------------------------------------------------------------------------------
 
 def motion_kernel(n, angle):
-    """README: M = R_theta L / sum(R_theta L), L = a line of ones on row floor((n - 1) / 2)."""
+    """docs/maths.md: M = R_theta L / sum(R_theta L), L = a line of ones on row floor((n - 1) / 2)."""
     c = (n - 1) / 2
     row = (n - 1) // 2
     theta = math.radians(angle)
@@ -44,7 +44,7 @@ def motion_kernel(n, angle):
 # --- Gaussian blur -------------------------------------------------------------------------------------------
 
 def gaussian_kernel(k, sigma):
-    """README: k' = k rounded up to odd, h = (k' - 1) / 2, G(i, j) = g(i) g(j)."""
+    """docs/maths.md: k' = k rounded up to odd, h = (k' - 1) / 2, G(i, j) = g(i) g(j)."""
     k = k + 1 if k % 2 == 0 else k
     h = (k - 1) // 2
     t = np.arange(-h, h + 1)
@@ -56,7 +56,7 @@ def gaussian_kernel(k, sigma):
 # --- Lens blur -----------------------------------------------------------------------------------------------
 
 def lens_kernel(radius, components):
-    """README: u = s x / r for x = -ceil(r)..ceil(r); K = sum of A Re[k(x) k(y)] + B Im[k(x) k(y)], sum 1."""
+    """docs/maths.md: u = s x / r for x = -ceil(r)..ceil(r); K = sum of A Re[k(x) k(y)] + B Im[k(x) k(y)], sum 1."""
     preset = max(0, min(components - 1, len(kernel_params) - 1))
     s = kernel_scales[preset]
     x = np.arange(-math.ceil(radius), math.ceil(radius) + 1)
@@ -70,7 +70,7 @@ def lens_kernel(radius, components):
 
 
 def lens_formula(img, radius, components, gamma):
-    """README: O = 255 min(1, max(0, (I / 255)^gamma * K)^(1 / gamma)), edges repeated, rounded down."""
+    """docs/maths.md: O = 255 min(1, max(0, (I / 255)^gamma * K)^(1 / gamma)), edges repeated, rounded down."""
     kernel = lens_kernel(radius, components)
     linear = (img.astype(np.float64) / 255) ** gamma
     filtered = cv2.filter2D(linear, -1, kernel, borderType=cv2.BORDER_REPLICATE)
@@ -80,7 +80,7 @@ def lens_formula(img, radius, components, gamma):
 # --- Blur by depth -------------------------------------------------------------------------------------------
 
 def depth_formula(img, depth, num_layers, min_blur, max_blur, focus=None, focus_range=0):
-    """README "Blur by depth" and "Focus": which blur amount each pixel gets, then pick it from that blur."""
+    """docs/maths.md, "Blur by depth" and "Focus": which blur amount each pixel gets, then pick it from that blur."""
     d = depth.astype(np.float64)
     if focus is None:
         values, top = d, 255
