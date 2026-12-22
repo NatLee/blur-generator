@@ -1,10 +1,10 @@
-"""Regenerate the images in docs/images/readme/ that the README shows.
+"""Regenerate the images in docs/images/readme/ that the README and docs/usage.md show.
 
 Run it from the root of the repository after installing the package (``pip install -e .``):
 
     python scripts/make_readme_images.py
 
-Every picture is real output of blurgenerator. The commands below are the ones printed in the README;
+Every picture is real output of blurgenerator. The commands below are the ones printed in docs/usage.md;
 they run on the sample images in docs/images/ and the results are resized and saved as small JPEGs for the page.
 """
 import os
@@ -17,14 +17,14 @@ import numpy as np
 
 from blurgenerator import lens_blur, lens_blur_with_depth_map
 
-#: Every picture of the repository lives here; the README's own ones in readme/.
+#: Every picture of the repository lives here; the documentation's own ones in readme/.
 IMAGES_DIR = os.path.join('docs', 'images')
 OUT_DIR = os.path.join(IMAGES_DIR, 'readme')
 PHOTO = os.path.join(IMAGES_DIR, 'depth-test.jpg')
 DEPTH_MAP = os.path.join(IMAGES_DIR, 'depth-map-test.png')
 SAMPLE = os.path.join(OUT_DIR, 'sample.jpg')
 
-# README "Gallery": one command per blur type on docs/images/readme/sample.jpg.
+# docs/usage.md, "The three blur types": one command per blur type on docs/images/readme/sample.jpg.
 GALLERY = {
     'gallery-motion.jpg': 'blurgenerator --type motion --motion_blur_size 25 '
                           '--input ./docs/images/readme/sample.jpg --output motion.jpg',
@@ -34,7 +34,7 @@ GALLERY = {
                             '--input ./docs/images/readme/sample.jpg --output gaussian.jpg',
 }
 
-# README "Blur by depth" and "Focus on a depth": the full-size photo and depth map in docs/images/.
+# docs/usage.md, "Blur by depth" and "Focus on a depth": the full-size photo and depth map in docs/images/.
 DEPTH = {
     'depth-motion.jpg': 'blurgenerator --type motion --input ./docs/images/depth-test.jpg '
                         '--input_depth_map ./docs/images/depth-map-test.png --depth_max_blur 50 --output depth-motion.png',
@@ -50,7 +50,7 @@ DEPTH = {
 
 DISPLAY_WIDTH = 512
 
-# README "Decimal lens radii": one warm light through lens_blur() with its defaults at these radii,
+# docs/usage.md, "Decimal lens radii": one warm light through lens_blur() with its defaults at these radii,
 # enlarged LENS_ZOOM times without smoothing so that every pixel shows.
 LENS_RADII = (2, 2.5, 3)
 LENS_ZOOM = 10
@@ -67,7 +67,7 @@ def save_jpeg(name, img, width=None):
 
 
 def run(command, tmp):
-    """Run a README command, but write its output into ``tmp``; return the image it wrote."""
+    """Run a docs/usage.md command, but write its output into ``tmp``; return the image it wrote."""
     args = shlex.split(command)
     index = args.index('--output') + 1
     args[index] = os.path.join(tmp, os.path.basename(args[index]))
@@ -76,7 +76,7 @@ def run(command, tmp):
 
 
 def checkerboard_strips():
-    """Three strips for the README: a depth gradient, the default depth blur and a focused one."""
+    """Three strips for docs/usage.md: a depth gradient, the default depth blur and a focused one."""
     height, width = 64, 768
     yy, xx = np.mgrid[:height, :width]
     checker = (((yy // 16) + (xx // 16)) % 2 * 200 + 30).astype(np.uint8)

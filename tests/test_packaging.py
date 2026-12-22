@@ -43,7 +43,7 @@ class TestReadmeLinks(unittest.TestCase):
     def test_the_long_description_links_to_the_tag_of_this_version(self):
         version = SETUP['VERSION']
         description = SETUP['LONG_DESCRIPTION']
-        self.assertIn('raw.githubusercontent.com/NatLee/blur-generator/v{}/docs/images/readme/sample.jpg'.format(version),
+        self.assertIn('raw.githubusercontent.com/NatLee/blur-generator/v{}/docs/images/readme/cover.png'.format(version),
                       description)
         self.assertEqual(absolute_links(description, 'v' + version), description)
 
